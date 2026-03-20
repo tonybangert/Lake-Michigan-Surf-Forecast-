@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ocean palette */
+  --color-ocean-deep: #0a1628;
+  --color-ocean-dark: #0f1f38;
+  --color-ocean-mid: #142a4a;
+  --color-ocean-surface: #1a3558;
+  --color-ocean-light: #1f4068;
+  --color-ocean-foam: #2a5580;
+
+  /* Surf accent colors */
+  --color-surf-teal: #06b6d4;
+  --color-surf-blue: #3b82f6;
+  --color-surf-green: #10b981;
+  --color-surf-amber: #f59e0b;
+  --color-surf-red: #ef4444;
+  --color-surf-orange: #f97316;
+
+  /* Wave quality spectrum */
+  --color-wave-flat: #64748b;
+  --color-wave-poor: #f59e0b;
+  --color-wave-fair: #06b6d4;
+  --color-wave-good: #10b981;
+  --color-wave-epic: #8b5cf6;
+
+  /* Text */
+  --color-text-primary: #f0f6ff;
+  --color-text-secondary: #94a8c4;
+  --color-text-muted: #5a7494;
+
+  /* Fonts */
+  --font-family-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-family-body: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-body);
+  background-color: var(--color-ocean-deep);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ocean-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ocean-foam);
+  border-radius: 3px;
+}
+
+/* Wave animation keyframes */
+@keyframes wave-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes swell {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.15); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 767px) {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    scrollbar-width: none;
+  }
+}
+
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-area-top { padding-top: env(safe-area-inset-top); }
+  .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
